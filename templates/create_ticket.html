@@ -1,0 +1,89 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('dashboard') }}">Главная</a></li>
+        <li class="breadcrumb-item active">Создание заявки</li>
+    </ol>
+</nav>
+
+<h2 class="mb-4">СОЗДАНИЕ ЗАЯВКИ</h2>
+
+<form method="POST" class="card p-4">
+    <div class="mb-3">
+        <label class="form-label">Заголовок</label>
+        <input type="text" name="title" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Описание проблемы</label>
+        <textarea name="description" class="form-control" rows="5" required></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Категория</label>
+        <select name="category_id" class="form-control" required>
+            <option value="">Выберите категорию</option>
+            {% for category in categories %}
+            <option value="{{ category.id }}">{{ category.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Приоритет</label>
+        <select name="priority" class="form-control" required>
+            <option value="Низкий">Низкий</option>
+            <option value="Средний" selected>Средний</option>
+            <option value="Высокий">Высокий</option>
+        </select>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Отправить</button>
+</form>
+{% endblock %}{% extends 'layout.html' %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('dashboard') }}">Главная</a></li>
+        <li class="breadcrumb-item active">Создание заявки</li>
+    </ol>
+</nav>
+
+<h2 class="mb-4">СОЗДАНИЕ ЗАЯВКИ</h2>
+
+<form method="POST" class="card p-4">
+    <div class="mb-3">
+        <label class="form-label">Заголовок</label>
+        <input type="text" name="title" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Описание проблемы</label>
+        <textarea name="description" class="form-control" rows="5" required></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Категория</label>
+        <select name="category_id" class="form-control" required>
+            <option value="">Выберите категорию</option>
+            {% for category in categories %}
+            <option value="{{ category.id }}">{{ category.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Приоритет</label>
+        <select name="priority" class="form-control" required>
+            <option value="Низкий">Низкий</option>
+            <option value="Средний" selected>Средний</option>
+            <option value="Высокий">Высокий</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Отправить</button>
+</form>
+{% endblock %}

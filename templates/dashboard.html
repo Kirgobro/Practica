@@ -1,0 +1,79 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item active">Главная страница</li>
+    </ol>
+</nav>
+
+<h2 class="mb-4">ГЛАВНАЯ СТРАНИЦА</h2>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body text-center">
+                <h3>{{ stats.total }}</h3>
+                <p>Всего заявок</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body text-center">
+                <h3>{{ stats.new }}</h3>
+                <p>Новые</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body text-center">
+                <h3>{{ stats.in_progress }}</h3>
+                <p>В работе</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body text-center">
+                <h3>{{ stats.user_tickets }}</h3>
+                <p>Мои заявки</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="btns-wrapper">
+    <a href="{{ url_for('tickets') }}" class="text-decoration-none">
+        <div class="btn-catalog">
+            <div class="catalog-txt">
+                <h4>СПИСОК ЗАЯВОК</h4>
+            </div>
+        </div>
+    </a>
+    <a href="{{ url_for('create_ticket') }}" class="text-decoration-none">
+        <div class="btn-delivery">
+            <div class="delivery-txt">
+                <h4>СОЗДАНИЕ ЗАЯВКИ</h4>
+            </div>
+        </div>
+    </a>
+    <a href="{{ url_for('knowledge_base') }}" class="text-decoration-none">
+        <div class="btn-delivery">
+            <div class="delivery-txt">
+                <h4>БАЗА ЗНАНИЙ</h4>
+            </div>
+        </div>
+    </a>
+    {% if session.role == 'Администратор' %}
+    <a href="{{ url_for('admin_panel') }}" class="text-decoration-none">
+        <div class="btn-delivery">
+            <div class="delivery-txt">
+                <h4>УПРАВЛЕНИЕ ПОЛЬЗОВАТЕЛЯМИ</h4>
+            </div>
+        </div>
+    </a>
+    {% endif %}
+</div>
+{% endblock %}

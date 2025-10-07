@@ -1,0 +1,37 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('dashboard') }}">Главная</a></li>
+        <li class="breadcrumb-item active">База знаний</li>
+    </ol>
+</nav>
+
+<h2 class="mb-4">БАЗА ЗНАНИЙ</h2>
+
+<div class="search-section mb-4">
+    <h4>Поиск по статьям</h4>
+    <input type="text" class="form-control" placeholder="Введите запрос...">
+</div>
+
+<div class="articles-section">
+    <h4 class="mb-3">Статьи базы знаний</h4>
+    <div class="row">
+        {% for article in articles %}
+        <div class="col-md-6 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ article.title }}</h5>
+                    <p class="card-text">{{ article.content[:150] }}...</p>
+                    <span class="badge bg-secondary">{{ article.category_name }}</span>
+                    <small class="text-muted d-block mt-2">
+                        Создано: {{ article.created_at.strftime('%d.%m.%Y') }}
+                    </small>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

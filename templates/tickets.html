@@ -1,0 +1,59 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mt-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('login') }}">Вход</a></li>
+        <li class="breadcrumb-item active">Список заявок</li>
+    </ol>
+</nav>
+
+<h2>СПИСОК ЗАЯВОК</h2>
+
+<div class="search-bar mb-3">
+    <input type="text" placeholder="ПОИСК" class="form-control">
+    <a href="{{ url_for('create_ticket') }}" class="btn btn-primary">Создать</a>
+</div>
+
+<table class="table table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>№</th>
+            <th>Тема</th>
+            <th>Категория</th>
+            <th>Статус</th>
+            <th>Приоритет</th>
+            <th>Создал</th>
+            <th>Дата создания</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ticket in tickets %}
+        <tr>
+            <td>{{ ticket.id }}</td>
+            <td>{{ ticket.title }}</td>
+            <td>{{ ticket.category_name }}</td>
+            <td>
+                <span class="badge
+                    {% if ticket.status_name == 'Новый' %}bg-warning
+                    {% elif ticket.status_name == 'В работе' %}bg-primary
+                    {% elif ticket.status_name == 'Решено' %}bg-success
+                    {% else %}bg-secondary{% endif %}">
+                    {{ ticket.status_name }}
+                </span>
+            </td>
+            <td>
+                <span class="badge
+                    {% if ticket.priority == 'Высокий' %}bg-danger
+                    {% elif ticket.priority == 'Средний' %}bg-warning
+                    {% else %}bg-info{% endif %}">
+                    {{ ticket.priority }}
+                </span>
+            </td>
+            <td>{{ ticket.user_name }}</td>
+            <td>{{ ticket.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

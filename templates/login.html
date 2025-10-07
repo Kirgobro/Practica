@@ -1,0 +1,21 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="auth-form">
+    <h2>АВТОРИЗАЦИЯ</h2>
+    <form method="POST">
+        <input type="text" name="username" placeholder="Логин" required>
+        <input type="password" name="password" placeholder="Пароль" required>
+        <button type="submit">ВОЙТИ</button>
+    </form>
+
+    <div class="test-accounts mt-3">
+        <small class="text-muted">
+            Тестовые аккаунты:<br>
+            admin / hash123<br>
+            user1 / hash789<br>
+            tech_support / hash456
+        </small>
+    </div>
+</div>
+{% endblock %}
